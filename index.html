@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Corazones flotando */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    animation: float 6s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Tarjeta */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+/* Máquina de escribir */
+#texto {
+    border-right: 2px solid black;
+    white-space: nowrap;
+    overflow: hidden;
+    margin: auto;
+    width: 0;
+    animation: typing 4s steps(40, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* Botones */
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#si {
+    background: #ff4b5c;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+    position: relative;
+}
+
+/* Mensaje final */
+#final {
+    display: none;
+    font-size: 18px;
+    color: #ff4b5c;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Hola ❤️</h2>
+    <p id="texto">Desde que llegaste, todo cambió para mí...</p>
+
+    <div id="pregunta" style="display:none;">
+        <p>¿Quieres ser mi persona especial? 💖</p>
+        <button id="si" onclick="aceptar()">Sí 💘</button>
+        <button id="no" onmouseover="moverNo()">No 😢</button>
+    </div>
+
+    <p id="final">Sabía que dirías que sí 😍💞</p>
+</div>
+
+<script>
+// Mostrar pregunta después del texto
+setTimeout(() => {
+    document.getElementById("pregunta").style.display = "block";
+}, 4500);
+
+// Botón "no" escapa
+function moverNo() {
+    let btn = document.getElementById("no");
+    let x = Math.random() * 200 - 100;
+    let y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// Al aceptar
+function aceptar() {
+    document.getElementById("final").style.display = "block";
+}
+
+// Crear corazones dinámicos
+function crearCorazon() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
